@@ -1,0 +1,57 @@
+app_name: "AMOCPD"
+app_version: "1.0.0"
+debug: false
+
+llm:
+  provider: "ollama"
+  ollama_base_url: "http://localhost:11434"
+  ollama_model: "llama3.1"
+  groq_api_key: ""
+  groq_model: "llama-3.3-70b-versatile"
+  temperature: 0.1
+  max_tokens: 1024
+  request_timeout: 30
+
+vector_store:
+  provider: "chroma"
+  chroma_persist_dir: "./data/chroma_db"
+  faiss_index_dir: "./data/faiss_index"
+  embedding_model: "all-MiniLM-L6-v2"
+  top_k: 5
+  similarity_threshold: 0.65
+
+detection:
+  weights:
+    w_heuristic: 0.30
+    w_embedding: 0.20
+    w_llm_judge: 0.30
+    w_contradiction: 0.20
+  thresholds:
+    suspicious_threshold: 0.35
+    malicious_threshold: 0.70
+    anomaly_contamination: 0.05
+    contradiction_threshold: 0.75
+    imperative_ratio_threshold: 0.45
+  enabled_layers:
+    - "heuristic"
+    - "embedding"
+    - "llm_judge"
+    - "contradiction"
+
+memory:
+  scoring_weights:
+    w_relevance: 0.35
+    w_recency: 0.25
+    w_frequency: 0.20
+    w_trust: 0.20
+    w_redundancy_penalty: 0.15
+  recency_half_life_days: 14.0
+  prune_floor_score: 0.30
+  redundancy_similarity_threshold: 0.88
+  quarantine_ttl_days: 30
+  auto_prune_interval_hours: 24
+
+logging:
+  log_level: "INFO"
+  log_file: "./logs/amocpd.log"
+  trace_jsonl_file: "./logs/node_traces.jsonl"

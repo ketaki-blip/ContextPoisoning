@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "amocpd"
+version = "1.0.0"
+description = "Adaptive Memory Optimization and Context Poisoning Detection Framework"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "langgraph>=1.2.0",
+    "langchain>=1.4.0",
+    "chromadb>=1.5.0",
+    "faiss-cpu>=1.15.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.15.0",
+    "loguru>=0.7.3",
+    "streamlit>=1.56.0",
+    "scikit-learn>=1.8.0",
+    "sentence-transformers>=6.0.0",
+    "pyyaml>=6.0.0",
+    "apscheduler>=3.11.0",
+    "httpx>=0.28.0",
+    "groq>=1.2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.0.0",
+    "pytest-asyncio>=0.24.0",
+    "ruff>=0.16.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-v --tb=short"

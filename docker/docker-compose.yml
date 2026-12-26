@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: amocpd_app
+    ports:
+      - "8501:8501"
+    environment:
+      - LLM__PROVIDER=ollama
+      - LLM__OLLAMA_BASE_URL=http://ollama:11434
+      - LLM__OLLAMA_MODEL=llama3.1
+      - VECTOR_STORE__PROVIDER=chroma
+      - VECTOR_STORE__CHROMA_PERSIST_DIR=/app/data/chroma_db
+    volumes:
+      - ../data:/app/data
+      - ../logs:/app/logs
+    depends_on:
+      - ollama
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: amocpd_ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: amocpd_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+
+volumes:
+  ollama_data:
+  redis_data:
